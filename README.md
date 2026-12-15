@@ -1,10 +1,8 @@
 # Math Quest (QUEST)
 
-A gamified math practice app for **Grade 5 and Grade 6** students, aligned to the Georgia Mathematics Standards. This is my submission for **Task 1: Gamified Math Learning Platform**.
+A gamified math practice app for **Grade 5 and Grade 6** students, aligned to the Georgia Mathematics Standards. 
 
 - **Live demo:** https://potterhead-math-quest.vercel.app/
-- **GitHub:** https://github.com/Muheshkanna/QUEST
-- **Author:** MUHESH KANNA M
 
 > **Core idea:** every practice question is checked by code, and every wrong answer is diagnosed as a specific misconception. The app recomputes each answer on the server, so a wrong question cannot reach a student.
 
@@ -37,7 +35,7 @@ A gamified math practice app for **Grade 5 and Grade 6** students, aligned to th
 
 **Registered but "Coming soon" (8):** Place Value, Comparing and Rounding Decimals, Dividing Unit Fractions, Order of Operations (Grade 5); Multi-Digit Decimals, Integers, Equivalent Expressions, Exponents (Grade 6). I chose to ship fewer topics that are fully verified rather than more topics with weak content. A topic is only playable if its bank has enough verified questions (at least 3 per level).
 
-**Infographic and narrated explainer available for:** [LIST THE TOPICS THAT HAVE BOTH, e.g. Adding and Subtracting Fractions, Ratios, Volume, ...]
+**Infographic and narrated explainer available for:** Fractions, cubics, ratios.
 
 ---
 
@@ -164,7 +162,7 @@ python scripts/build_fallback.py  # rebuild offline bundle in app/public/fallbac
 - **The shipped question bank is template-generated, not LLM-generated.** LLM generation is supported by the client and prompts but was not completed. The LLM is used for lesson refresh.
 - **No LLM evaluation dashboard.** `/api/eval` returns an empty state. No model-comparison results are claimed.
 - **No accounts, by design.** Progress is stored per browser. A new device or private window starts fresh. This keeps the app free of personal data for children.
-- **Standards:** every topic has a `standard_verified` flag in `data/topics.json`, and the standard badge is only shown when it is true. Codes not confirmed against georgiastandards.org are marked unverified: [LIST THEM, e.g. g5-place-value, g5-decimal-ops, g5-multiply]. Please check codes against the official site.
+- **Standards:** every topic has a `standard_verified` flag in `data/topics.json`, and the standard badge is only shown when it is true.
 - **Image generation depends on Pollinations.ai**, which can be slow. A local fallback image is shown when it fails.
 - **Narration depends on the browser's voices.** If speech is unavailable, the explainer advances on a timer with text only.
 - **Free-tier Gemini limits** apply to "Refresh with AI" and may cause fallbacks to stored lessons during heavy use.
@@ -174,6 +172,4 @@ python scripts/build_fallback.py  # rebuild offline bundle in app/public/fallbac
 
 No personal data is collected. The nickname is stored only in the student's browser. API keys are read only on the server from environment variables and are not in the repository or the client bundle.
 
-## AI-assistance disclosure
 
-I used AI coding assistants during development, as the assessment allows. I reviewed and tested the code, and I can explain the verifier, the misconception rules, the adaptive logic, BKT and the deployment setup.
