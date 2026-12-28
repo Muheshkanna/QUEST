@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import pytest
+import os
 from fastapi.testclient import TestClient
 
 from api.index import app, set_llm_client
@@ -392,7 +393,7 @@ def test_user_persistence_db(client):
 
 def test_user_password_auth(client):
     """Verify password protection, duplicate avoidance, and authenticated session loading."""
-    username = "UniqueScholar42"
+    username = f"Scholar{os.urandom(4).hex()}"
     pwd = "secretPassword42"
 
     # 1. Register with name, password, grade
